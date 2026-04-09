@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ClientFinder  AI-powered lead generation for freelancers. Find targeted local clients and get personalized WhatsApp, email and call scripts in seconds.">
+  <title>ClientFinder  Find High-Quality Clients in Seconds</title>
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<!-- HEADER (injected by components.js) -->
+<div id="headerSlot"></div>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="hero" id="home" aria-label="Hero">
+  <div class="hero-video-wrap" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="none"
+      poster="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?w=1920&q=75">
+      <source src="../frontend/img/1.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-mesh"    aria-hidden="true"></div>
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span>AI-Powered Lead Generation for Freelancers</div>
+    <h1>Find High-Quality Clients<br>in <span class="grad-text">Seconds, Not Hours</span></h1>
+    <p class="hero-sub">Get targeted local leads with verified contacts, AI lead scores, and ready-to-send WhatsApp, email and call scripts personalised to your goal. No credits, no complexity.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">🔍 Find Clients Now</button>
+      <button class="btn btn-ghost"   onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">▶ See How It Works</button>
+    </div>
+    <div class="hero-floats" aria-hidden="true">
+      <div class="float-card"><div class="fcard-icon blue">🔍</div><div><div class="fcard-label">Latest Lead</div><div class="fcard-val">Sharma Plumbing, Jaipur</div></div></div>
+      <div class="float-card"><div class="fcard-icon green">📊</div><div><div class="fcard-label">Lead Score</div><div class="fcard-val"><span class="pdot"></span>94  High Intent</div></div></div>
+      <div class="float-card"><div class="fcard-icon violet">✉️</div><div><div class="fcard-label">Script Ready</div><div class="fcard-val">WhatsApp message generated</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar" role="region" aria-label="Stats">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num">14,800+</div><div class="stat-lbl">Leads Generated</div></div>
+    <div class="stat-item"><div class="stat-num">98.2%</div><div class="stat-lbl">Valid Contact Rate</div></div>
+    <div class="stat-item"><div class="stat-num">Under 3 min</div><div class="stat-lbl">Average Setup Time</div></div>
+    <div class="stat-item"><div class="stat-num">2,400+</div><div class="stat-lbl">Active Freelancers</div></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="hiw" id="how">
+  <div class="wrap">
+    <div class="center reveal"><div class="eyebrow">Simple Process</div><h2 class="section-title">From Zero to Outreach in 3 Steps</h2><p class="section-sub">No learning curve. Answer 3 quick questions and get scored leads with AI-written scripts.</p></div>
+    <div class="hiw-grid">
+      <div class="hiw-card reveal reveal-delay-1"><div class="hiw-card-glow"></div><div class="hiw-ghost" aria-hidden="true">1</div><div class="hiw-icon">🎯</div><h4>Pick Your Niche and Location</h4><p>Select the type of business you want to target  plumbers, salons, gyms, exporters  and narrow it to any city in India or globally.</p></div>
+      <div class="hiw-card reveal reveal-delay-2"><div class="hiw-card-glow"></div><div class="hiw-ghost" aria-hidden="true">2</div><div class="hiw-icon">🤖</div><h4>Tell Us Your Goal</h4><p>Selling websites? Offering marketing? Our AI scores leads specifically based on your goal, not generic intent signals.</p></div>
+      <div class="hiw-card reveal reveal-delay-3"><div class="hiw-card-glow"></div><div class="hiw-ghost" aria-hidden="true">3</div><div class="hiw-icon">🚀</div><h4>Get Leads and Send Outreach</h4><p>Receive a scored lead list with AI-generated personalised scripts for WhatsApp, email and cold calls. One click to copy.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINDER TOOL -->
+<section class="finder" id="tool">
+  <div class="wrap">
+    <div class="center reveal"><div class="eyebrow">Live Tool</div><h2 class="section-title">Find Your Next Client</h2><p class="section-sub">Answer 4 quick questions. Our AI fetches leads and builds your outreach in seconds.</p></div>
+    <div class="finder-card reveal">
+      <!-- Stepper -->
+      <div class="stepper" role="tablist">
+        <button class="step-tab active" role="tab" aria-selected="true"  onclick="CF.stepGoto(1)"><div class="step-bubble">1</div><div class="step-name">Niche</div></button>
+        <button class="step-tab"        role="tab" aria-selected="false" onclick="CF.stepGoto(2)"><div class="step-bubble">2</div><div class="step-name">Location</div></button>
+        <button class="step-tab"        role="tab" aria-selected="false" onclick="CF.stepGoto(3)"><div class="step-bubble">3</div><div class="step-name">Goal</div></button>
+        <button class="step-tab"        role="tab" aria-selected="false" onclick="CF.stepGoto(4)"><div class="step-bubble">4</div><div class="step-name">Filters</div></button>
+      </div>
+      <div class="panels-wrap">
+        <p class="v-msg" id="vMsg" role="alert" aria-live="assertive"></p>
+
+        <!-- STEP 1 -->
+        <div class="panel active" id="panel1">
+          <h3 class="panel-heading">What type of client are you targeting?</h3>
+          <p class="panel-desc">Select a niche below, or type a custom one.</p>
+          <div class="chip-grid">
+            <div class="chip" onclick="CF.chipSelect(this,'niche')">🔧 Plumber</div>
+            <div class="chip" onclick="CF.chipSelect(this,'niche')">💇 Salon</div>
+            <div class="chip" onclick="CF.chipSelect(this,'niche')">🏋️ Gym</div>
+            <div class="chip" onclick="CF.chipSelect(this,'niche')">🏠 Real Estate</div>
+            <div class="chip" onclick="CF.chipSelect(this,'niche')">🍽️ Restaurant</div>
+            <div class="chip" onclick="CF.chipSelect(this,'niche')">⚡ Electrician</div>
+            <div class="chip" onclick="CF.chipSelect(this,'niche')">🚗 Car Service</div>
+            <div class="chip" onclick="CF.chipSelect(this,'niche')">📦 Exporter</div>
+            <div class="chip" onclick="CF.chipSelect(this,'niche')">🛒 Retail Shop</div>
+            <div class="chip" onclick="CF.chipSelect(this,'niche')">🏥 Clinic</div>
+            <div class="chip" onclick="CF.chipSelect(this,'niche')">🎨 Interior Designer</div>
+            <div class="chip" onclick="CF.chipSelect(this,'niche')">📸 Photographer</div>
+            <div class="chip" onclick="CF.chipSelect(this,'niche')">🧹 Cleaning Service</div>
+            <div class="chip" onclick="CF.chipSelect(this,'niche')">🐾 Pet Shop</div>
+          </div>
+          <div class="custom-row">
+            <input type="text" class="custom-field" placeholder="Type a custom niche..." maxlength="48" aria-label="Custom niche">
+            <button class="btn-add" onclick="CF.addCustom('niche')" type="button">+ Add</button>
+          </div>
+          <div class="step-footer"><span></span><button class="btn-next" onclick="CF.stepNext()" disabled type="button">Next: Location →</button></div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="panel" id="panel2">
+          <h3 class="panel-heading">Where are your target clients located?</h3>
+          <p class="panel-desc">Select a country, then narrow by state and city for hyper-local results.</p>
+          <div class="loc-row">
+            <div class="field-group"><label class="field-label" for="countrySel">Country</label>
+              <select class="field-ctrl" id="countrySel">
+                <option value="India" selected>🇮🇳 India</option>
+                <option value="USA">🇺🇸 United States</option>
+                <option value="UK">🇬🇧 United Kingdom</option>
+                <option value="Canada">🇨🇦 Canada</option>
+                <option value="Australia">🇦🇺 Australia</option>
+                <option value="UAE">🇦🇪 UAE</option>
+                <option value="Singapore">🇸🇬 Singapore</option>
+              </select>
+            </div>
+            <div class="field-group"><label class="field-label" for="stateIn">State <span style="font-weight:400;color:var(--c-text3)">(optional)</span></label><input type="text" class="field-ctrl" id="stateIn" placeholder="e.g. Rajasthan" maxlength="64"></div>
+          </div>
+          <div class="field-group"><label class="field-label" for="cityIn">City <span style="font-weight:400;color:var(--c-text3)">(optional)</span></label><input type="text" class="field-ctrl" id="cityIn" placeholder="e.g. Jaipur" maxlength="64"></div>
+          <div class="step-footer"><button class="btn-back" onclick="CF.stepPrev()">← Back</button><button class="btn-next" onclick="CF.stepNext()">Next: Goal →</button></div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="panel" id="panel3">
+          <h3 class="panel-heading">What is your goal with these clients?</h3>
+          <p class="panel-desc">This helps us score leads and write outreach scripts specific to your offer.</p>
+          <div class="chip-grid">
+            <div class="chip" onclick="CF.chipSelect(this,'goal')">🌐 Sell Website or Redesign</div>
+            <div class="chip" onclick="CF.chipSelect(this,'goal')">📣 Offer Marketing Services</div>
+            <div class="chip" onclick="CF.chipSelect(this,'goal')">👥 Get Agency Clients</div>
+            <div class="chip" onclick="CF.chipSelect(this,'goal')">📦 Export Products</div>
+            <div class="chip" onclick="CF.chipSelect(this,'goal')">📱 Social Media Management</div>
+            <div class="chip" onclick="CF.chipSelect(this,'goal')">📊 SEO or Google Ads</div>
+            <div class="chip" onclick="CF.chipSelect(this,'goal')">🎥 Video Production</div>
+            <div class="chip" onclick="CF.chipSelect(this,'goal')">✉️ Email Marketing</div>
+          </div>
+          <div class="custom-row">
+            <input type="text" class="custom-field" placeholder="Type a custom goal..." maxlength="64" aria-label="Custom goal">
+            <button class="btn-add" onclick="CF.addCustom('goal')" type="button">+ Add</button>
+          </div>
+          <div class="step-footer"><button class="btn-back" onclick="CF.stepPrev()">← Back</button><button class="btn-next" onclick="CF.stepNext()" disabled>Next: Filters →</button></div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="panel" id="panel4">
+          <h3 class="panel-heading">Advanced Filters <span style="font-size:14px;font-weight:400;color:var(--c-text3)"> optional</span></h3>
+          <p class="panel-desc">Narrow results to the highest quality leads.</p>
+          <div class="toggle-grid" role="group">
+            <div class="toggle-item" data-filter="phone"  onclick="this.classList.toggle('on')"><div class="toggle-label">📞 Only with Phone</div><div class="pill"></div></div>
+            <div class="toggle-item" data-filter="email"  onclick="this.classList.toggle('on')"><div class="toggle-label">📧 Only with Email</div><div class="pill"></div></div>
+            <div class="toggle-item on" data-filter="nosite" onclick="this.classList.toggle('on')" aria-checked="true"><div class="toggle-label">🚫 No Website (High Opportunity)</div><div class="pill"></div></div>
+            <div class="toggle-item" data-filter="rating" onclick="this.classList.toggle('on')"><div class="toggle-label">⭐ Rating 4.0 and Above</div><div class="pill"></div></div>
+          </div>
+          <div class="step-footer"><button class="btn-back" onclick="CF.stepPrev()">← Back</button><button class="btn-next" onclick="CF.fetchLeads()">🔍 Find My Clients</button></div>
+        </div>
+
+        <!-- LOADING -->
+        <div class="panel loading-panel" id="panelloading" aria-live="polite">
+          <div class="loader-em" aria-hidden="true">⚡</div>
+          <h3>Fetching your leads...</h3>
+          <p>Scanning directories, verifying contacts, scoring opportunities and building personalised scripts.</p>
+          <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="progBar"></div></div>
+          <p id="progLabel">Initialising...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results" id="resultsSection" style="display:none">
+  <div class="wrap">
+    <div class="center reveal" style="margin-bottom:40px">
+      <div class="eyebrow">Results</div>
+      <h2 class="section-title" id="resultsTitle">Leads Found</h2>
+      <p class="section-sub" style="margin-left:auto;margin-right:auto">Sorted by AI lead score. Green badge means high opportunity.</p>
+    </div>
+    <div class="results-controls reveal">
+      <div class="filter-bar" role="group" aria-label="Filter">
+        <button class="filter-chip active" onclick="CF.filterLeads('all',this)">All Leads</button>
+        <button class="filter-chip" onclick="CF.filterLeads('high',this)">🟢 Score 80+</button>
+        <button class="filter-chip" onclick="CF.filterLeads('phone',this)">📞 With Phone</button>
+        <button class="filter-chip" onclick="CF.filterLeads('email',this)">📧 With Email</button>
+        <button class="filter-chip" onclick="CF.filterLeads('nosite',this)">🚫 No Website</button>
+      </div>
+      <div class="sort-group">Sort by:
+        <button class="sort-btn active" onclick="CF.sortLeads('score',this)">Score</button>
+        <button class="sort-btn" onclick="CF.sortLeads('name',this)">Name</button>
+        <button class="sort-btn" onclick="CF.sortLeads('rating',this)">Rating</button>
+      </div>
+    </div>
+    <p class="results-meta" id="resultsMeta" role="status"></p>
+    <div class="leads-grid" id="leadsGrid" role="list"></div>
+    <div class="unlock-cta reveal" id="unlockCtaBanner">
+      <h3>🔒 Unlock All Leads</h3>
+      <p>You are viewing 6 of your results. Upgrade to Pro for the full list with verified contacts and AI outreach scripts.</p>
+      <button class="btn btn-primary" onclick="document.getElementById('pricingSection').scrollIntoView({behavior:'smooth'})">Unlock Full Leads</button>
+    </div>
+  </div>
+</section>
+
+<!-- OUTREACH -->
+<section class="outreach" id="outreachSection" style="display:none">
+  <div class="wrap">
+    <div class="center reveal"><div class="eyebrow">AI Outreach</div><h2 class="section-title">Personalised Scripts, Ready to Send</h2><p class="section-sub" style="margin-left:auto;margin-right:auto">Generated from your goal and each lead profile. Copy and send without editing.</p></div>
+    <div class="outreach-box reveal">
+      <div class="tab-row" role="tablist">
+        <button class="tab-btn active" onclick="CF.switchTab('whatsapp',this)">💬 WhatsApp</button>
+        <button class="tab-btn"        onclick="CF.switchTab('email',this)">📧 Email</button>
+        <button class="tab-btn"        onclick="CF.switchTab('call',this)">📞 Cold Call</button>
+      </div>
+      <div class="msg-card">
+        <div class="msg-card-head">
+          <span class="msg-label" id="msgLabel">WhatsApp Message</span>
+          <button class="copy-btn" id="copyBtn" onclick="CF.copyScript()">📋 Copy</button>
+        </div>
+        <div class="tab-panel active"><pre class="msg-body" id="msgOutput">Complete the finder above to generate your personalised outreach script.</pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricingSection" style="background:var(--c-base2);padding:var(--section-py) 0">
+  <div class="wrap">
+    <div class="center reveal"><div class="eyebrow">Pricing</div><h2 class="section-title">Simple, Honest Pricing</h2><p class="section-sub" style="margin-left:auto;margin-right:auto">No hidden credits. Start free, upgrade when ready.</p></div>
+    <div class="pricing-grid">
+      <div class="price-card reveal reveal-delay-1">
+        <div class="plan-tier">Free</div>
+        <div class="plan-amount"><span class="plan-curr">₹</span><span class="plan-num">0</span><span class="plan-freq">/mo</span></div>
+        <p class="plan-caption">Perfect for testing. No card needed.</p>
+        <div class="plan-hr"></div>
+        <div class="plan-feats">
+          <div class="feat"><span class="feat-ck">✓</span><span>10 leads per month</span></div>
+          <div class="feat"><span class="feat-ck">✓</span><span>Niche and location selector</span></div>
+          <div class="feat"><span class="feat-ck">✓</span><span>1 generic outreach template</span></div>
+          <div class="feat"><span class="feat-cx">✗</span><span>AI lead scores</span></div>
+          <div class="feat"><span class="feat-cx">✗</span><span>Phone and email data</span></div>
+          <div class="feat"><span class="feat-cx">✗</span><span>Personalised AI scripts</span></div>
+        </div>
+        <a href="signup.html" class="plan-btn outline" style="text-align:center;display:block;line-height:1.5;padding:14px;border-radius:11px;background:none;border:1px solid var(--c-line2);color:var(--c-text);font-family:'Syne',sans-serif;font-size:15px;font-weight:700">Start Free</a>
+      </div>
+      <div class="price-card pro reveal reveal-delay-2">
+        <div class="pro-tag">⭐ Most Popular</div>
+        <div class="plan-tier">Pro</div>
+        <div class="plan-amount"><span class="plan-curr">₹</span><span class="plan-num">499</span><span class="plan-freq">/mo</span></div>
+        <p class="plan-caption">Everything to close your first 10 clients.</p>
+        <div class="plan-hr"></div>
+        <div class="plan-feats">
+          <div class="feat"><span class="feat-ck">✓</span><span>100 leads per month</span></div>
+          <div class="feat"><span class="feat-ck">✓</span><span>AI lead scoring (colour-coded)</span></div>
+          <div class="feat"><span class="feat-ck">✓</span><span>Phone, email and website data</span></div>
+          <div class="feat"><span class="feat-ck">✓</span><span>High-intent insight tags</span></div>
+          <div class="feat"><span class="feat-ck">✓</span><span>Personalised WhatsApp, Email, Call scripts</span></div>
+          <div class="feat"><span class="feat-ck">✓</span><span>Priority support</span></div>
+        </div>
+        <a href="signup.html?plan=pro" class="plan-btn solid" data-plan="pro" style="text-align:center;display:block;line-height:1.5;padding:14px;border-radius:11px;background:var(--g-brand);color:#fff;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;box-shadow:0 4px 18px rgba(99,102,241,.4)">Get Pro</a>
+      </div>
+      <div class="price-card reveal reveal-delay-3">
+        <div class="plan-tier">Premium</div>
+        <div class="plan-amount"><span class="plan-curr">₹</span><span class="plan-num">999</span><span class="plan-freq">/mo</span></div>
+        <p class="plan-caption">Unlimited leads for growing agencies.</p>
+        <div class="plan-hr"></div>
+        <div class="plan-feats">
+          <div class="feat"><span class="feat-ck">✓</span><span>Unlimited leads</span></div>
+          <div class="feat"><span class="feat-ck">✓</span><span>Everything in Pro</span></div>
+          <div class="feat"><span class="feat-ck">✓</span><span>CSV export</span></div>
+          <div class="feat"><span class="feat-ck">✓</span><span>Team access (3 seats)</span></div>
+          <div class="feat"><span class="feat-ck">✓</span><span>CRM integrations (coming soon)</span></div>
+          <div class="feat"><span class="feat-ck">✓</span><span>Dedicated account manager</span></div>
+        </div>
+        <a href="signup.html?plan=premium" class="plan-btn outline" style="text-align:center;display:block;line-height:1.5;padding:14px;border-radius:11px;background:none;border:1px solid var(--c-line2);color:var(--c-text);font-family:'Syne',sans-serif;font-size:15px;font-weight:700">Get Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS SLIDER -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="reviews-top reveal">
+      <div><div class="eyebrow">Reviews</div><h2 class="section-title">Freelancers Love ClientFinder</h2></div>
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <div class="reviews-summary"><div class="rev-avg">4.7</div><div><div class="rev-stars-row">★★★★★</div><div class="rev-count">Based on 10+ reviews</div></div></div>
+        <button class="btn btn-ghost btn-sm" id="openReviewModal">+ Share Your Experience</button>
+      </div>
+    </div>
+  </div>
+  <!-- Full-width slider (outside wrap for edge-to-edge) -->
+  <div class="slider-outer">
+    <div class="slider-track" id="sliderTrack"><!-- populated by JS --></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" style="background:var(--c-base2)">
+  <div class="wrap">
+    <div class="center reveal"><div class="eyebrow">Questions</div><h2 class="section-title">Frequently Asked</h2></div>
+    <div class="faq-list">
+      <div class="faq-item open reveal"><button class="faq-q">Is the data legally sourced?<span class="faq-chevron">▼</span></button><div class="faq-body">Yes. We pull data exclusively from public APIs including Google Maps and Yellow Pages India. We do not scrape any websites and comply with Google Maps API Terms of Service and India DPDPA guidelines.</div></div>
+      <div class="faq-item reveal"><button class="faq-q">How accurate is the lead data?<span class="faq-chevron">▼</span></button><div class="faq-body">We validate leads at the point of fetching. Phone and email data is sourced from public business listings. Pro tier leads include a freshness indicator for leads older than 90 days.</div></div>
+      <div class="faq-item reveal"><button class="faq-q">Can I use this outside India?<span class="faq-chevron">▼</span></button><div class="faq-body">Yes. We support India, USA, UK, Canada, Australia, UAE and Singapore. Outreach scripts auto-adapt to each market's tone and preferred platform.</div></div>
+      <div class="faq-item reveal"><button class="faq-q">Are the AI outreach scripts really personalised?<span class="faq-chevron">▼</span></button><div class="faq-body">Yes. Scripts are generated per lead using the business name, niche, location, your specific goal, and intent signals like "no website". Most users report 2 to 3 times better response rates.</div></div>
+      <div class="faq-item reveal"><button class="faq-q">What is the difference between Pro and Premium?<span class="faq-chevron">▼</span></button><div class="faq-body">Pro gives 100 leads per month, ideal for solo freelancers. Premium gives unlimited leads, CSV export, 3 team seats, and CRM integrations  built for agencies.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footerSlot"></div>
+
+<!-- Mobile CTA -->
+<div class="mobile-cta" id="mobileCta">
+  <button class="btn btn-primary" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">🔍 Find Clients Free</button>
+</div>
+
+<!-- Review Modal -->
+<div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="modalTitle">Share Your Experience</h3><button class="modal-close" id="closeModal">✕</button></div>
+    <form id="reviewForm" novalidate>
+      <div class="field-group"><label class="field-label">Your Rating</label>
+        <div class="star-picker" id="starPicker"><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span></div>
+      </div>
+      <div class="field-group"><label class="field-label" for="rName">Name <span style="color:var(--c-red)">*</span></label><input type="text" class="field-ctrl" id="rName" placeholder="e.g. Rahul Sharma" maxlength="60" required></div>
+      <div class="field-group"><label class="field-label" for="rRole">Role <span style="font-weight:400;color:var(--c-text3)">(optional)</span></label><input type="text" class="field-ctrl" id="rRole" placeholder="e.g. Freelance Web Designer, Jaipur" maxlength="80"></div>
+      <div class="field-group"><label class="field-label" for="rText">Review <span style="color:var(--c-red)">*</span></label><textarea class="field-ctrl" id="rText" rows="4" maxlength="320" required></textarea></div>
+      <button class="modal-submit" type="submit">Submit Review</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/components.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

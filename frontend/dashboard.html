@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard  ClientFinder</title>
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .dash-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:149}
+    .dash-overlay.active{display:block}
+  </style>
+</head>
+<body>
+<div id="headerSlot"></div>
+<div class="dash-overlay" id="dashOverlay"></div>
+
+<div class="dash-layout">
+  <!-- Sidebar -->
+  <aside class="dash-sidebar" id="dashSidebar" aria-label="Dashboard navigation">
+    <div style="display:flex;align-items:center;gap:12px;padding:8px 12px 20px">
+      <div class="nav-avatar" style="width:40px;height:40px;font-size:16px" id="dashAvatar">U</div>
+      <div>
+        <div style="font-size:14px;font-weight:700" id="dashName">Loading...</div>
+        <div id="dashPlan" class="badge badge-green" style="margin-top:4px">Free</div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <span class="sidebar-label">Menu</span>
+      <a href="#overview"  class="sidebar-link active"><span class="sl-icon">📊</span>Overview</a>
+      <a href="index.html#tool" class="sidebar-link"><span class="sl-icon">🔍</span>Find Clients</a>
+      <a href="#billing"   class="sidebar-link"><span class="sl-icon">💳</span>Billing &amp; Plan</a>
+      <a href="#history"   class="sidebar-link"><span class="sl-icon">📋</span>Search History</a>
+    </div>
+    <div class="sidebar-section" style="margin-top:auto;padding-top:24px;border-top:1px solid var(--c-line)">
+      <a href="index.html"    class="sidebar-link"><span class="sl-icon">🏠</span>Back to Home</a>
+      <button class="sidebar-link" style="border:none;background:none;width:100%;text-align:left;cursor:pointer;color:var(--c-red)" onclick="Session.logout()"><span class="sl-icon">🚪</span>Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="dash-main">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:12px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button id="sidebarToggle" class="hamburger" aria-label="Toggle sidebar" style="display:none">
+          <span></span><span></span><span></span>
+        </button>
+        <div>
+          <h1 style="font-size:28px;font-weight:800;margin-bottom:4px">Dashboard</h1>
+          <p style="font-size:14px;color:var(--c-text2)">Track your leads, usage and plan details.</p>
+        </div>
+      </div>
+      <a href="index.html#tool" class="btn btn-primary btn-sm">🔍 Find New Clients</a>
+    </div>
+
+    <!-- Plan card -->
+    <div class="plan-display-card" id="overview">
+      <div>
+        <div class="plan-display-name" id="planDisplayName">Free Plan</div>
+        <div class="plan-display-limits" id="planDisplayLimits">10 leads per month</div>
+        <div class="usage-bar-wrap">
+          <div class="usage-bar-track"><div class="usage-bar-fill" id="usageBar" style="width:0%"></div></div>
+          <div class="usage-bar-label"><span id="usedLabel">0 used</span><span id="limitLabel">10 total</span></div>
+        </div>
+      </div>
+      <a href="#billing" class="btn btn-ghost btn-sm">Upgrade Plan</a>
+    </div>
+
+    <!-- Stats grid -->
+    <div class="dash-grid">
+      <div class="dash-stat-card">
+        <div class="dsc-icon" style="background:rgba(99,102,241,.12)">📦</div>
+        <div class="dsc-label">Current Plan</div>
+        <div class="dsc-value" id="statPlan">Free</div>
+        <div class="dsc-sub">Active subscription</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dsc-icon" style="background:rgba(16,185,129,.12)">✅</div>
+        <div class="dsc-label">Leads Used</div>
+        <div class="dsc-value" id="statUsed">0</div>
+        <div class="dsc-sub">This billing cycle</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dsc-icon" style="background:rgba(59,130,246,.12)">⚡</div>
+        <div class="dsc-label">Remaining Credits</div>
+        <div class="dsc-value" id="statRemain">10</div>
+        <div class="dsc-sub">Available now</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dsc-icon" style="background:rgba(245,158,11,.12)">🔍</div>
+        <div class="dsc-label">Total Searches</div>
+        <div class="dsc-value" id="statSearches">0</div>
+        <div class="dsc-sub">All time</div>
+      </div>
+    </div>
+
+    <!-- Search history -->
+    <div class="table-card" id="history" style="margin-bottom:32px">
+      <div class="table-head"><h3 style="font-size:18px;font-weight:700">Recent Searches</h3></div>
+      <div style="padding:0 0 8px">
+        <table class="hist-table" style="width:100%">
+          <thead><tr><th>Niche</th><th>Location</th><th>Leads Found</th><th>Date</th></tr></thead>
+          <tbody id="historyBody"><tr><td colspan="4" style="text-align:center;padding:32px;color:var(--c-text3)">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Billing / Plan upgrade -->
+    <div id="billing">
+      <h3 style="font-size:20px;font-weight:700;margin-bottom:20px">Change Plan</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px">
+        <div style="background:var(--c-card);border:1px solid var(--c-line);border-radius:var(--radius-lg);padding:24px">
+          <div class="plan-tier">Free</div>
+          <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:8px">₹0<span style="font-size:14px;font-weight:400;color:var(--c-text3)">/mo</span></div>
+          <p style="font-size:13px;color:var(--c-text3);margin-bottom:16px">10 leads/month</p>
+          <button class="btn btn-ghost btn-sm btn-full" data-upgrade-plan="free">Free Plan</button>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(99,102,241,.09),rgba(139,92,246,.06));border:1px solid rgba(99,102,241,.42);border-radius:var(--radius-lg);padding:24px;position:relative">
+          <div class="pro-tag" style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 14px;border-radius:100px;background:var(--g-brand);font-size:11px;font-weight:800;text-transform:uppercase;white-space:nowrap">Most Popular</div>
+          <div class="plan-tier">Pro</div>
+          <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:8px">₹499<span style="font-size:14px;font-weight:400;color:var(--c-text3)">/mo</span></div>
+          <p style="font-size:13px;color:var(--c-text3);margin-bottom:16px">100 leads/month</p>
+          <button class="btn btn-primary btn-sm btn-full" data-upgrade-plan="pro">Upgrade to Pro</button>
+        </div>
+        <div style="background:var(--c-card);border:1px solid var(--c-line);border-radius:var(--radius-lg);padding:24px">
+          <div class="plan-tier">Premium</div>
+          <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:8px">₹999<span style="font-size:14px;font-weight:400;color:var(--c-text3)">/mo</span></div>
+          <p style="font-size:13px;color:var(--c-text3);margin-bottom:16px">Unlimited leads</p>
+          <button class="btn btn-ghost btn-sm btn-full" data-upgrade-plan="premium">Upgrade to Premium</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="footerSlot"></div>
+<script src="js/components.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

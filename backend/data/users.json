@@ -1,0 +1,13 @@
+[
+  {
+    "id": "fe4978ef-cf02-4490-a719-278f88afaf4b",
+    "name": "Mohd Mohib",
+    "email": "mohib.kagzi.7@gmail.com",
+    "passwordHash": "594ea2886f35660a28f50380428252af:1a182d43eb89a38210ea0f8d86c5bc4738d851e6f8e9aa30dc8a11d83b42983ca7d37f3d50fc801da8b8948902fdef065693d64294c2cf1408b87f1944164c46",
+    "plan": "pro",
+    "usage": 0,
+    "totalSearches": 5,
+    "history": [],
+    "createdAt": "2026-04-06T08:55:11.326Z"
+  }
+]

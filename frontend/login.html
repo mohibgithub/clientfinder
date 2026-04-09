@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In  ClientFinder</title>
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div id="headerSlot"></div>
+
+<main class="auth-page">
+  <div class="auth-grid-bg" aria-hidden="true"></div>
+  <div class="auth-card">
+    <a href="index.html" class="auth-logo"><span>⚡</span>ClientFinder</a>
+    <div class="form-card">
+      <h1 class="form-title">Welcome back</h1>
+      <p class="form-subtitle">Sign in to your account to continue finding clients.</p>
+      <form id="loginForm" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="loginEmail">Email Address</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">📧</span>
+            <input type="email" class="field-ctrl" id="loginEmail" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <span class="field-error" id="loginEmailErr"></span>
+        </div>
+        <div class="field-group">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <label class="field-label" for="loginPw">Password</label>
+            <a href="#" class="form-link" style="font-size:12px">Forgot password?</a>
+          </div>
+          <div class="input-icon-wrap" style="position:relative">
+            <span class="input-icon">🔒</span>
+            <input type="password" class="field-ctrl" id="loginPw" placeholder="Your password" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" id="pwToggleL" aria-label="Toggle password visibility">👁️</button>
+          </div>
+          <span class="field-error" id="loginPwErr"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px">Sign In</button>
+      </form>
+      <div class="form-divider"><span>or</span></div>
+      <p style="text-align:center;font-size:14px;color:var(--c-text2)">
+        Don't have an account? <a href="signup.html" class="form-link">Create one free</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<div id="footerSlot"></div>
+<script src="js/components.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

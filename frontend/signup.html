@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account  ClientFinder</title>
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div id="headerSlot"></div>
+
+<main class="auth-page">
+  <div class="auth-grid-bg" aria-hidden="true"></div>
+  <div class="auth-card">
+    <a href="index.html" class="auth-logo"><span>⚡</span>ClientFinder</a>
+    <div class="form-card">
+      <h1 class="form-title">Create your account</h1>
+      <p class="form-subtitle">Start finding clients for free. No credit card required.</p>
+      <form id="signupForm" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="name">Full Name</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" class="field-ctrl" id="name" placeholder="Rahul Sharma" autocomplete="name" required maxlength="80">
+          </div>
+          <span class="field-error" id="nameErr"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="email">Email Address</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">📧</span>
+            <input type="email" class="field-ctrl" id="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <span class="field-error" id="emailErr"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="password">Password</label>
+          <div class="input-icon-wrap" style="position:relative">
+            <span class="input-icon">🔒</span>
+            <input type="password" class="field-ctrl" id="password" placeholder="At least 8 characters" autocomplete="new-password" required>
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Toggle password visibility">👁️</button>
+          </div>
+          <div class="pw-strength">
+            <div class="pw-strength-bar" style="background:var(--c-line2)"></div>
+            <div class="pw-strength-bar" style="background:var(--c-line2)"></div>
+            <div class="pw-strength-bar" style="background:var(--c-line2)"></div>
+            <div class="pw-strength-bar" style="background:var(--c-line2)"></div>
+          </div>
+          <div class="pw-strength-label"></div>
+          <span class="field-error" id="passwordErr"></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="planSelect">Choose Plan</label>
+          <select class="field-ctrl" id="planSelect">
+            <option value="free">Free  10 leads/month</option>
+            <option value="pro">Pro  100 leads/month (₹499/mo)</option>
+            <option value="premium">Premium  Unlimited (₹999/mo)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px">Create Account</button>
+      </form>
+      <p style="text-align:center;font-size:13px;color:var(--c-text3);margin-top:16px">
+        By creating an account you agree to our <a href="terms.html" class="form-link">Terms</a> and <a href="privacy.html" class="form-link">Privacy Policy</a>.
+      </p>
+      <div class="form-divider"><span>or</span></div>
+      <p style="text-align:center;font-size:14px;color:var(--c-text2)">
+        Already have an account? <a href="login.html" class="form-link">Sign in</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<div id="footerSlot"></div>
+<script src="js/components.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
