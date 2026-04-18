@@ -142,5 +142,93 @@
       }
     ],
     "createdAt": "2026-04-08T21:01:54.945Z"
+  },
+  {
+    "id": "e98e91d4-2a8d-494c-8cb5-fb46c27b7425",
+    "email": "mohib.kagzi.7@gmail.com",
+    "niche": "️ software",
+    "location": "Dubai",
+    "query": "️ software in Dubai",
+    "leadsCount": 1,
+    "leadsSample": [
+      {
+        "name": "Sudo Technologies LLC",
+        "address": "Boulevard Plaza Tower - Office 1004 - 2 10th Floor - Burj Khalifa - Downtown Dubai - Dubai - United Arab Emirates",
+        "score": 90
+      }
+    ],
+    "createdAt": "2026-04-14T15:48:15.665Z"
+  },
+  {
+    "id": "bc689cfa-e064-462a-b91b-918a004d4214",
+    "email": "mohib.kagzi.7@gmail.com",
+    "niche": "Cleaning Service",
+    "location": "Jaipur",
+    "query": "Cleaning Service in Jaipur",
+    "leadsCount": 33,
+    "leadsSample": [
+      {
+        "name": "Eco Spark Cleaning services jaipur",
+        "address": "23, Nangal Jaisabohra, Jaipur, Rajasthan 302012, India",
+        "score": 94
+      },
+      {
+        "name": "Jai Marble",
+        "address": "49, Ramnagar Main Rd, Ramnagar Extension, Sodala, Jaipur, Rajasthan 302019, India",
+        "score": 94
+      },
+      {
+        "name": "royal pest control services",
+        "address": "10 A sushilpura, Sodala, Jaipur, Rajasthan 302006, India",
+        "score": 93
+      },
+      {
+        "name": "Urban Hands cleaning service jaipur",
+        "address": "71, Chitrakoot Marg, Akruti Apartments, Chitrakoot, Jaipur, Rajasthan 302021, India",
+        "score": 92
+      },
+      {
+        "name": "S2Y cleaning service",
+        "address": "WQ7P+W73, Ganpati Nagar, Jaipur, Rajasthan 302006, India",
+        "score": 91
+      }
+    ],
+    "createdAt": "2026-04-17T15:15:50.248Z"
+  },
+  {
+    "id": "1310a7f8-4732-4386-b0e6-9c8093c0ec71",
+    "email": "mohib.kagzi.7@gmail.com",
+    "niche": "️ Gym",
+    "location": "Jaipur",
+    "query": "️ Gym in Jaipur",
+    "leadsCount": 45,
+    "leadsSample": [
+      {
+        "name": "100% STRENGTH & FITNESS GYM",
+        "address": "1st floor, Saraswati tower, near by Maharaja Agrasen hospital, Sector 2, Central Spine, Vidyadhar Nagar, Jaipur, Rajasthan 302039, India",
+        "score": 83
+      },
+      {
+        "name": "STAY Y FIT - Fitness Center in Jaipur",
+        "address": "Stay Y Fit Gym 2nd Floor 1-KA-11 Near Mama Ki Hotel, HDFC Bank Building, Sector 1, Jawahar Nagar, Jaipur, Rajasthan 302004, India",
+        "score": 82
+      },
+      {
+        "name": "TUFF LAD GYM",
+        "address": "Tuff Lad Gym, Padmavti Colony, Nirman Nagar, Ranisati Nagar, Jaipur, Rajasthan 302019, India",
+        "score": 76
+      },
+      {
+        "name": "WORKOUT ADDA ELITE THE LUXURY GYM",
+        "address": "Pn 114 B, Krishna Nagar-B, Avadhpuri, Mahesh Nagar, Gopal Pura Mode, Jaipur, Rajasthan 302015, India",
+        "score": 76
+      },
+      {
+        "name": "Vault Fitness Jaipur (Best Personal Training Studio)",
+        "address": "3rd floor, A-40, Chabra Rd, near BJP office, Shree Ram Colony, Hawa Sadak, Ramnagar, Jaipur, Rajasthan 302019, India",
+        "score": 76
+      }
+    ],
+    "createdAt": "2026-04-17T15:16:29.345Z"
   }
 ]
